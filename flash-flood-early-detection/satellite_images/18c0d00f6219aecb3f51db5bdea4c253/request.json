@@ -1,0 +1,68 @@
+{
+    "request": {
+        "headers": {
+            "accept": "image/tiff",
+            "content-type": "application/json"
+        },
+        "payload": {
+            "evalscript": "\n//VERSION=3\n\nfunction setup() {\n    return {\n        input: [{\n            bands: [\n                \"B01\",\n                \"B02\",\n                \"B03\",\n                \"B04\",\n                \"B05\",\n                \"B06\",\n                \"B07\",\n                \"B08\",\n                \"B8A\",\n                \"B09\",\n                \"B10\",\n                \"B11\",\n                \"B12\"\n            ],\n            units: \"DN\"\n        }],\n        output: {\n            bands: 13,\n            sampleType: \"INT16\"\n        }\n    };\n}\n\nfunction evaluatePixel(sample) {\n    return [\n        sample.B01,\n        sample.B02,\n        sample.B03,\n        sample.B04,\n        sample.B05,\n        sample.B06,\n        sample.B07,\n        sample.B08,\n        sample.B8A,\n        sample.B09,\n        sample.B10,\n        sample.B11,\n        sample.B12\n    ];\n}\n",
+            "input": {
+                "bounds": {
+                    "bbox": [
+                        82.87740258,
+                        28.98404934,
+                        82.92676518,
+                        29.02845047
+                    ],
+                    "properties": {
+                        "crs": "http://www.opengis.net/def/crs/EPSG/0/4326"
+                    }
+                },
+                "data": [
+                    {
+                        "dataFilter": {
+                            "mosaickingOrder": "leastCC",
+                            "timeRange": {
+                                "from": "2020-06-01T00:00:00Z",
+                                "to": "2020-06-30T23:59:59Z"
+                            }
+                        },
+                        "type": "sentinel-2-l1c"
+                    }
+                ]
+            },
+            "output": {
+                "height": 1666,
+                "responses": [
+                    {
+                        "format": {
+                            "type": "image/tiff"
+                        },
+                        "identifier": "default"
+                    }
+                ],
+                "width": 1577
+            }
+        },
+        "timestamp": "2026-09-25T12:19:53.962018",
+        "url": "https://services.sentinel-hub.com/api/v1/process"
+    },
+    "response": {
+        "elapsed": 9.412584,
+        "headers": {
+            "Connection": "keep-alive",
+            "Content-Type": "image/tiff",
+            "Date": "Fri, 25 Sep 2026 06:34:41 GMT",
+            "Transfer-Encoding": "chunked",
+            "access-control-allow-credentials": "true",
+            "access-control-allow-headers": "origin,content-type,accept,accept-crs,authorization,cache-control",
+            "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS, HEAD, PATCH",
+            "access-control-allow-origin": "*",
+            "access-control-max-age": "3600",
+            "timing-allow-origin": "*",
+            "x-credits-spent": "3.984394977906216",
+            "x-processingunits-spent": "43.42990525917776"
+        },
+        "status_code": 200
+    }
+}
